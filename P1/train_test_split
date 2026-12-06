@@ -1,0 +1,130 @@
+
+
+
+X_train, X_test, y_train, y_test = train_test_split(    X, y, test_size=0.2, random_state=42, stratify=y)
+
+
+This statement divides the Iris dataset into **training data and testing data**.
+
+Let's understand each part.
+
+1. What are X and y?
+
+you have:
+
+
+X, y = iris.data, iris.target
+
+
+Here:
+
+- **X** contains the four input features:
+  - Sepal length
+  - Sepal width
+  - Petal length
+  - Petal width
+- **y** contains the actual flower species:
+  - Iris-setosa
+  - Iris-versicolor
+  - Iris-virginica
+
+Think of X as the questions (input measurements) and y as their corresponding answers (flower species).
+
+## **2. What does train_test_split() do?**
+
+It divides the available data into two groups:
+
+**Original Iris dataset**
+
+# **150 records**
+
+Training: 120 (80%)
+
+Testing: 30 (20%)
+
+**Four resulting variables**
+
+| Variable  | Contains                  |
+| --------- | ------------------------- |
+| `X_train` | 120 flower measurements   |
+| `X_test`  | 30 flower measurements    |
+| `y_train` | 120 actual species labels |
+| `y_test`  | 30 actual species labels  |
+
+Notice that the measurements and their corresponding species labels are divided together.
+
+## **3. Understand the parameters**
+
+Let's examine the remaining arguments.
+
+**A.&#x20;**`test_size=0.2`
+
+Means 20% of the dataset is reserved for testing.
+
+Since there are 150 records:
+
+- Testing = 30 records.
+- Training = 120 records.
+
+**B.&#x20;**`random_state=42`
+
+Ensures that the same random division is obtained every time you execute the program with the same data and settings.
+
+42 is simply a seed value, not the number of records.
+
+**C.&#x20;**`stratify=y`
+
+This is particularly interesting!
+
+Your Iris dataset contains three flower species, with 50 records belonging to each species.
+
+`stratify=y` ensures that approximately the same proportion of each species is maintained in both training and testing datasets.
+
+For example:
+
+| Species    | Original | Training | Testing |
+| ---------- | -------- | -------- | ------- |
+| Setosa     | 50       | 40       | 10      |
+| Versicolor | 50       | 40       | 10      |
+| Virginica  | 50       | 40       | 10      |
+| **Total**  | **150**  | **120**  | **30**  |
+
+Without stratification, random splitting might produce unequal proportions of the three species.
+
+## **4. Why are four variables required?**
+
+This is the most important part.
+
+```
+X_train, X_test, y_train, y_test =
+```
+
+We need four separate variables because:
+
+- `X_train` and `y_train` are used to teach the model.
+- `X_test` and `y_test` are used to evaluate the model.
+
+For example:
+
+```
+model.fit(X_train, y_train)
+```
+
+The model learns the relationship between flower measurements and their species.
+
+Then:
+
+```
+pred = model.predict(X_test)
+```
+
+The model predicts the species of the 30 test flowers.
+
+Finally:
+
+```
+accuracy_score(y_test, pred)
+```
+
+Compares the predicted species with the actual species.
+
