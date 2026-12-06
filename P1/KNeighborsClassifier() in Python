@@ -1,4 +1,4 @@
-### **KNeighborsClassifier() in Python**
+KNeighborsClassifier() in Python
 
 `KNeighborsClassifier()` is a machine learning function available in the **Scikit-learn (sklearn)** library. It is used to implement the **K-Nearest Neighbors (KNN) classification algorithm**.
 
