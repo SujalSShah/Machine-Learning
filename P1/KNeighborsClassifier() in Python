@@ -1,0 +1,51 @@
+### **KNeighborsClassifier() in Python**
+
+`KNeighborsClassifier()` is a machine learning function available in the **Scikit-learn (sklearn)** library. It is used to implement the **K-Nearest Neighbors (KNN) classification algorithm**.
+
+KNN is a supervised machine learning algorithm that classifies a new data sample based on the classes of its nearest neighbouring samples.
+
+**Syntax:**
+
+```
+from sklearn.neighbors import KNeighborsClassifiermodel = KNeighborsClassifier(n_neighbors=5, metric="euclidean")
+```
+
+**Important parameters:**
+
+| Parameter     | Description                                                                             |
+| ------------- | --------------------------------------------------------------------------------------- |
+| `n_neighbors` | Number of nearest neighbours (K) considered for classification.                         |
+| `metric`      | Method used to calculate distance between samples.                                      |
+| `weights`     | Determines the influence of neighbours. Default is `uniform`, meaning equal importance. |
+
+**Important methods:**
+
+| Method        | Purpose                                                       |
+| ------------- | ------------------------------------------------------------- |
+| `fit(X, y)`   | Trains the model using input features and class labels.       |
+| `predict(X)`  | Predicts the class of new samples.                            |
+| `score(X, y)` | Calculates the classification accuracy on labelled test data. |
+
+**Example:**
+
+```
+model = KNeighborsClassifier(n_neighbors=5)model.fit(X_train, y_train)prediction = model.predict(X_test)
+```
+
+**How does it work?**
+
+1. Select the value of K (for example, K = 5).
+2. Calculate the distance between the new sample and training samples.
+3. Identify the five nearest neighbours.
+4. Find the most frequently occurring class among those neighbours.
+5. Assign that class to the new sample.
+
+**Example:** If the five nearest neighbours contain:
+
+- 3 Iris-setosa
+- 1 Iris-versicolor
+- 1 Iris-virginica
+
+The new flower is classified as **Iris-setosa**.
+
+**In short:** KNeighborsClassifier implements the KNN algorithm, which predicts the class of a new sample based on the majority class among its K nearest neighbours.
